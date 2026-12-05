@@ -1,0 +1,7 @@
+# ferramentas internas (gerador do boneco, fotos, prints): nunca publicar
+ferramentas/
+HANDOFF.md
+.claude/
+# capas do YouTube sem uso no site
+midia/
+__pycache__/

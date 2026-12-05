@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Victor Vieira Colombo · Segurança, IA e Dados</title>
+  <meta name="description" content="Pesquisador em IA e Cibersegurança. Projetos, pesquisa e carreira de Victor Vieira Colombo.">
+  <meta name="theme-color" content="#0c0c0e">
+  <meta property="og:title" content="Victor Vieira Colombo">
+  <meta property="og:description" content="Pesquisador em IA e Cibersegurança.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230c0c0e'/><circle cx='16' cy='16' r='4.5' fill='%239fd8c4'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css?v=19">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#midia">Mídia</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#carreira">Carreira</a>
+      <a href="#contato" class="nav-cta">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- INÍCIO -->
+    <section id="inicio" class="hero">
+      <div class="hero-texto">
+        <h1><span class="h1-a">Olá, eu sou</span> <span id="primeiro"></span></h1>
+        <p id="papel" class="papel"></p>
+        <div class="acoes">
+          <a class="botao" href="#projetos">Ver projetos</a>
+          <a class="botao botao-2" href="#contato">Falar comigo</a>
+        </div>
+      </div>
+
+      <div class="hero-personagem">
+        <div id="avatar" class="avatar" aria-label="Personagem 3D do Victor que olha para o cursor"></div>
+        <canvas id="retrato" aria-label="Retrato de Victor feito de pontos"></canvas>
+        <div id="balao" class="balao" aria-live="polite">Oi! Bem-vindo 👋</div>
+      </div>
+      <a class="rolar" href="#projetos" aria-label="Rolar para os projetos"><span></span></a>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="sobre">
+      <div class="sobre-grade">
+        <div class="sobre-lado surge">
+          <p class="kicker">Sobre mim</p>
+          <h2 class="sobre-titulo">Prazer, eu sou o Victor.</h2>
+          <ul id="fatos" class="fatos"></ul>
+        </div>
+        <div class="sobre-corpo surge" style="--sd:.1s">
+          <div id="sobre-mim" class="sobre-mim"></div>
+          <ul id="areas" class="areas"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- NA MÍDIA -->
+    <section id="midia" class="secao">
+      <header class="sec-cab">
+        <p class="kicker">Na mídia</p>
+        <h2>Entrevistas</h2>
+      </header>
+      <div id="lista-entrevistas" class="entrevistas"></div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos" class="secao">
+      <header class="sec-cab">
+        <p class="kicker">Projetos</p>
+        <h2>Em destaque</h2>
+      </header>
+      <div id="lista-destaques" class="destaques"></div>
+
+      <header class="sec-cab sec-cab-2">
+        <h2>Todos os repositórios</h2>
+        <div class="filtros" role="group" aria-label="Filtrar repositórios">
+          <button type="button" class="filtro ativo" data-f="todos">Todos</button>
+          <button type="button" class="filtro" data-f="seg">Segurança</button>
+          <button type="button" class="filtro" data-f="ia">IA</button>
+          <button type="button" class="filtro" data-f="dados">Dados</button>
+          <button type="button" class="filtro" data-f="outros">Outros</button>
+        </div>
+      </header>
+      <div id="lista-repos" class="repos"></div>
+    </section>
+
+    <!-- CARREIRA -->
+    <section id="carreira" class="secao">
+      <header class="sec-cab">
+        <p class="kicker">Carreira</p>
+        <h2>Profissional e acadêmica</h2>
+      </header>
+      <div class="colunas">
+        <div>
+          <h3 class="col-tit">Profissional</h3>
+          <ol id="lista-prof" class="linha-tempo"></ol>
+        </div>
+        <div>
+          <h3 class="col-tit">Acadêmica</h3>
+          <ol id="lista-acad" class="linha-tempo"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="contato">
+      <p class="kicker">Contato</p>
+      <h2>Vamos conversar?</h2>
+      <p class="contato-sub">Projeto, vaga, pesquisa ou uma falha que você encontrou.</p>
+      <a id="email" class="email" href="#"></a>
+      <p id="links" class="links"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <span>© <span id="ano"></span> Victor Vieira Colombo</span>
+  </footer>
+
+  <script src="conteudo.js?v=19"></script>
+  <script src="retrato-dados.js?v=19"></script>
+  <script src="retrato.js?v=19"></script>
+  <script src="visuais.js?v=19"></script>
+  <script src="visuais-repos.js?v=19"></script>
+  <script src="site.js?v=19"></script>
+  <script src="particulas.js?v=19"></script>
+  <script type="module" src="avatar3d.js?v=19"></script>
+</body>
+</html>
