@@ -28,6 +28,7 @@
       r: 0.8 + Math.random() * 1.8, cor: CORES[(Math.random() * CORES.length) | 0], a: 0.25 + Math.random() * 0.5,
     }));
   }
+  criar();
   new ResizeObserver(criar).observe(cv);
 
   addEventListener("pointermove", (e) => {
@@ -77,13 +78,14 @@
       }
     }
     for (const p of pts) {
-      if (!semMovimento) {
-        // fuga do mouse
+      {
+        // fuga do mouse (vale também com "reduzir movimento": só mexe quando a pessoa mexe o mouse)
         const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
         if (d < RAIO && d > 0.1) { const k = 1 - d / RAIO, f = k * k * 2400 * dt, g = k * 700 * dt; p.vx += (dx / d) * f - (dy / d) * g; p.vy += (dy / d) * f + (dx / d) * g; }
         p.vx *= 1 - Math.min(1, 2.2 * dt); p.vy *= 1 - Math.min(1, 2.2 * dt);
-        p.x += (p.vx + Math.sin(t * 0.6 + p.fase) * 6) * dt;
-        p.y += (p.vy - p.sobe) * dt;
+        const deriva = semMovimento ? 0 : 1;   // subida lenta e balanço só sem "reduzir movimento"
+        p.x += (p.vx + Math.sin(t * 0.6 + p.fase) * 6 * deriva) * dt;
+        p.y += (p.vy - p.sobe * deriva) * dt;
         if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
         if (p.y > H + 12) p.y = -8;
         if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
@@ -95,7 +97,7 @@
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (brilho > 1 ? 1 + (brilho - 1) * 0.4 : 1), 0, 6.283); ctx.fill();
     }
     ctx.globalAlpha = 1;
-    if (visivel && !semMovimento) requestAnimationFrame(quadro);
+    if (visivel) requestAnimationFrame(quadro);
   }
   requestAnimationFrame(quadro);
 })();

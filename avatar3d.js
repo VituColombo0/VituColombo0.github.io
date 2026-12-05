@@ -132,6 +132,7 @@ async function montar() {
     const o = fabrica[a.area](a.cor);
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: BRILHO, color: a.cor, transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending }));
     halo.scale.setScalar(0.34);
+    halo.visible = false;   // em placa de vídeo real o brilho virava um disco escuro (parecia bolinha de notificação)
     const g = new THREE.Group(); g.add(halo, o); cena.add(g);
     o.traverse((m) => { m.userData.icone = k; });
     const pulsa = []; o.traverse((m) => { if (m.name === "pulsa") pulsa.push(m); });
