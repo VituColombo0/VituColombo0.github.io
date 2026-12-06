@@ -14,8 +14,7 @@ com o three.js carregado por CDN.
 
 ## Funcionalidades
 
-- Mostra um personagem 3D que segue o mouse, pisca, acena ao abrir a página, no clique e no botão do vídeo, e tem ícones de segurança, IA e dados ao redor.
-- Toca um vídeo de apresentação de 1 min 40 s, com legendas, numa janela sobre a página.
+- Mostra um personagem 3D que segue o mouse, pisca, acena ao abrir a página e no clique, e tem ícones de segurança, IA e dados ao redor.
 - Anima um fundo de partículas que foge do mouse e forma constelações perto dele.
 - Abre as entrevistas em vídeo no próprio site, com player sem cookies.
 - Desenha uma capa animada para cada repositório e filtra os projetos por área.
@@ -64,7 +63,6 @@ conteudo.js         todo o texto (sobre, mídia, projetos, carreira, contato)
 site.js             menu, filtros, vídeos e animações ao rolar
 avatar3d.js         personagem 3D (three.js)
 modelos/victor.glb  modelo do personagem
-video/              vídeo de apresentação (720p) e a capa dele
 particulas.js       fundo de partículas
 visuais.js          animações dos projetos em destaque
 visuais-repos.js    capas animadas dos repositórios e das entrevistas

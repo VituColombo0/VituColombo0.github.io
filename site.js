@@ -20,16 +20,6 @@
   if ($("#fatos")) $("#fatos").innerHTML = (C.fatos || []).map((f) => `<li><span>${esc(f.rotulo)}</span>${esc(f.valor)}</li>`).join("");
   if ($("#areas")) $("#areas").innerHTML = (C.areas || []).map((a) => `<li class="c-${esc(a.area)}"><strong>${esc(a.titulo)}.</strong> ${esc(a.texto)}</li>`).join("");
 
-  /* ---------- vídeo de apresentação: abre numa janela; o boneco acena ao passar o mouse ---------- */
-  const janela = $("#janela-video"), filme = $("#video-apresentacao"), abrir = $("#abrir-video");
-  if (janela && filme && abrir) {
-    abrir.addEventListener("pointerenter", () => window.acenar && window.acenar());
-    abrir.addEventListener("click", () => { janela.showModal(); filme.play().catch(() => {}); });
-    $(".fechar-video", janela).addEventListener("click", () => janela.close());
-    janela.addEventListener("click", (e) => { if (e.target === janela) janela.close(); });   // clique fora fecha
-    janela.addEventListener("close", () => filme.pause());
-  }
-
   /* ---------- entrevistas: capa do vídeo; no clique vira o player do YouTube ali mesmo ---------- */
   if ($("#lista-entrevistas")) {
     $("#lista-entrevistas").innerHTML = (C.entrevistas || []).map((e, i) => `

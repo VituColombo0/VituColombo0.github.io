@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilo.css?v=24">
+  <link rel="stylesheet" href="estilo.css?v=25">
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
   </script>
@@ -38,16 +38,11 @@
           <a class="botao" href="#projetos">Ver projetos</a>
           <a class="botao botao-2" href="#contato">Falar comigo</a>
         </div>
-        <button type="button" id="abrir-video" class="ver-video" aria-haspopup="dialog">
-          <span class="ver-video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-          <span><strong>Assistir à apresentação</strong><small>1 min 40 s · com legendas</small></span>
-        </button>
       </div>
 
       <div class="hero-personagem">
         <div id="avatar" class="avatar" aria-label="Personagem 3D do Victor que olha para o cursor"></div>
         <canvas id="retrato" aria-label="Retrato de Victor feito de pontos"></canvas>
-        <div id="balao" class="balao" aria-live="polite">Oi! Bem-vindo 👋</div>
       </div>
       <a class="rolar" href="#projetos" aria-label="Rolar para os projetos"><span></span></a>
     </section>
@@ -125,22 +120,17 @@
     </section>
   </main>
 
-  <dialog id="janela-video" class="janela-video" aria-label="Vídeo de apresentação">
-    <button type="button" class="fechar-video" aria-label="Fechar vídeo">✕</button>
-    <video id="video-apresentacao" controls playsinline preload="none" poster="video/apresentacao.webp" src="video/apresentacao.mp4"></video>
-  </dialog>
-
   <footer class="rodape">
     <span>© <span id="ano"></span> Victor Vieira Colombo</span>
   </footer>
 
-  <script src="conteudo.js?v=24"></script>
-  <script src="retrato-dados.js?v=24"></script>
-  <script src="retrato.js?v=24"></script>
-  <script src="visuais.js?v=24"></script>
-  <script src="visuais-repos.js?v=24"></script>
-  <script src="site.js?v=24"></script>
-  <script src="particulas.js?v=24"></script>
-  <script type="module" src="avatar3d.js?v=24"></script>
+  <script src="conteudo.js?v=25"></script>
+  <script src="retrato-dados.js?v=25"></script>
+  <script src="retrato.js?v=25"></script>
+  <script src="visuais.js?v=25"></script>
+  <script src="visuais-repos.js?v=25"></script>
+  <script src="site.js?v=25"></script>
+  <script src="particulas.js?v=25"></script>
+  <script type="module" src="avatar3d.js?v=25"></script>
 </body>
 </html>

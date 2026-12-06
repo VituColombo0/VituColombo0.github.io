@@ -20,7 +20,6 @@ const AREAS = [
 const ANEL = { y: 1.24, incl: 0.3, rz: 0.36 };
 
 const palco = document.getElementById("avatar");
-const balao = document.getElementById("balao");
 const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function semWebGL(motivo) {
@@ -172,11 +171,6 @@ async function montar() {
   const plano = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
   let sobre = -1, dentro = false;
 
-  function dizerOi() {
-    if (!balao) return;
-    balao.classList.remove("mostra"); void balao.offsetWidth; balao.classList.add("mostra");
-  }
-  setTimeout(dizerOi, 1100);
 
   function apontar(e) {
     const r = renderer.domElement.getBoundingClientRect();
@@ -216,17 +210,15 @@ async function montar() {
       return;
     }
     estouro(new THREE.Vector3(0, 1.35, 0));
-    acenar(true);
+    acenar();
   });
-  // aceno: ao abrir, no clique e quando o mouse passa no botão do vídeo (site.js chama window.acenar)
-  function acenar(pula) {
+  // aceno no clique (o primeiro acontece sozinho ao abrir a página)
+  function acenar() {
     const agora = performance.now();
     if (agora - aceno < 2200) return;   // termina o aceno antes de começar outro
-    aceno = agora;
-    if (pula) { pulo = agora; icones.forEach((i) => { i.volta = agora; }); }
-    dizerOi();
+    aceno = agora; pulo = agora;
+    icones.forEach((i) => { i.volta = agora; });
   }
-  window.acenar = () => acenar(false);
 
   let visivel = true, ultimo = performance.now();
   new IntersectionObserver(([e]) => {
