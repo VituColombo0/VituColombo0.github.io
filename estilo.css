@@ -33,12 +33,17 @@ main { max-width: var(--larg); margin: 0 auto; padding: 0 1.5rem; }
 /* ---------- topo ---------- */
 .topo {
   position: fixed; inset: 0 0 auto; z-index: 20;
-  display: flex; align-items: center; justify-content: flex-end;
+  display: flex; align-items: center; justify-content: space-between;
   padding: .9rem clamp(1rem, 4vw, 2.5rem); border-bottom: 1px solid transparent;
   transition: background .3s, border-color .3s;
 }
 .topo.rolado { background: color-mix(in srgb, var(--fundo) 85%, transparent); backdrop-filter: blur(12px); border-color: var(--linha); }
-.marca { display: flex; align-items: center; gap: .55rem; font: 600 15px var(--titulo); text-decoration: none; }
+/* nome no canto: só aparece quando o nome grande do topo sai da tela (site.js põe .com-nome) */
+.marca {
+  display: flex; align-items: center; gap: .55rem; font: 600 15px var(--titulo); color: var(--texto); text-decoration: none;
+  opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .3s, transform .3s;
+}
+.topo.com-nome .marca { opacity: 1; transform: none; pointer-events: auto; }
 .ponto { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--acento); }
 .topo nav { display: flex; gap: .3rem; align-items: center; font-size: 14px; }
 .topo nav a { text-decoration: none; padding: .4rem .85rem; border-radius: 999px; color: var(--suave); transition: color .2s, background .2s; }

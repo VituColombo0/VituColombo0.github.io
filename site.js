@@ -130,6 +130,10 @@
   /* ---------- topo ---------- */
   const topo = $(".topo");
   const aoRolar = () => topo.classList.toggle("rolado", scrollY > 30);
+  // nome pequeno no canto do menu: aparece quando o nome grande (h1) sai da tela, para não repetir
+  const nomeGrande = $(".hero h1");
+  if (nomeGrande) new IntersectionObserver(([e]) => topo.classList.toggle("com-nome", !e.isIntersecting && e.boundingClientRect.top < 0),
+    { rootMargin: "-60px 0px 0px 0px" }).observe(nomeGrande);
   addEventListener("scroll", aoRolar, { passive: true });
   aoRolar();
 
