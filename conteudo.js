@@ -23,7 +23,7 @@ window.CONTEUDO = {
   fatos: [
     { rotulo: "Graduação", valor: "Engenharia da Informação · UFABC" },
     { rotulo: "Pesquisa", valor: "LAOB · Projeto FAPESP" },
-    { rotulo: "Segurança", valor: "Consultor desde 2024" },
+    { rotulo: "Segurança", valor: "Consultor desde 2022" },
     { rotulo: "Extensão", valor: "Capitão de Segurança e de IA" },
   ],
 
@@ -108,7 +108,7 @@ window.CONTEUDO = {
   carreira: {
     profissional: [
       {
-        quando: "2024 — hoje",
+        quando: "2022 — hoje",
         cargo: "Consultor de Segurança em TI",
         onde: "Autônomo",
         itens: [
