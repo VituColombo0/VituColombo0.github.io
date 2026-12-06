@@ -58,6 +58,7 @@ de `index.html` para o navegador não usar a versão antiga em cache.
 
 ```text
 index.html          página única
+previa.jpg          imagem que aparece ao compartilhar o link (WhatsApp, LinkedIn)
 estilo.css          visual
 conteudo.js         todo o texto (sobre, mídia, projetos, carreira, contato)
 site.js             menu, filtros, vídeos e animações ao rolar
