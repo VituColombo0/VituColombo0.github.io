@@ -284,7 +284,7 @@ window.VISUAIS = (() => {
       ctx.font = mono(Math.min(10.5, W / 36), 500); ctx.fillStyle = p.cor; ctx.textAlign = "center";
       ctx.fillText(p.nome, x, cabY - b - 8); ctx.textAlign = "left";
     });
-    ctx.font = mono(11); ctx.fillStyle = C.suave; ctx.fillText("câmera 1 · processado localmente", 16, 24);
+    ctx.font = mono(11); ctx.fillStyle = C.suave; ctx.fillText("argus · cam 01 · inferência na borda", 16, 24);
     if (gesto) { ctx.fillStyle = C.ambar; ctx.fillText("gesto: duas mãos abertas", 16, H - 18); }
     if (conta) {
       ctx.font = `800 ${Math.round(H * 0.22)}px "Bricolage Grotesque", sans-serif`;
@@ -295,41 +295,84 @@ window.VISUAIS = (() => {
     if (f > 0.8) { ctx.font = mono(11, 500); ctx.fillStyle = C.menta; ctx.fillText("✓ foto salva · fundo removido", 16, H - 18); }
   }
 
-  /* 6 ─ Caixa de areia: relevo com curvas de nível que muda devagar */
+  /* 6 ─ Caixa de areia: relevo com sombreamento, curvas de nível e água animada (cores do SARndbox).
+         O mouse funciona como a mão na areia: levanta um morro onde passa, que desmancha devagar. */
   function areia(ctx, W, H, t, s) {
-    const gw = 160, gh = Math.round(160 * H / W);
+    const gw = 300, gh = Math.max(60, Math.round(300 * H / W));
     if (!s.ok || s.gh !== gh) {
       s.ok = true; s.gh = gh;
       s.off = document.createElement("canvas"); s.off.width = gw; s.off.height = gh;
       s.octx = s.off.getContext("2d"); s.img = s.octx.createImageData(gw, gh);
-      s.h = new Float32Array(gw * gh);
+      s.h = new Float32Array(gw * gh); s.mao = new Float32Array(gw * gh); s.tAnt = t;
     }
-    const tt = t / 6000, h = s.h, d = s.img.data;
+    const dt = Math.min(0.1, Math.max(0, (t - s.tAnt) / 1000)); s.tAnt = t;
+    const tt = t / 9000, h = s.h, mao = s.mao, d = s.img.data;
+    // mão do visitante: levanta areia em volta do cursor; tudo desmancha devagar
+    const m = s.m, mx = m && m.on ? (m.x / W) * gw : -999, my = m && m.on ? (m.y / H) * gh : -999;
+    const R = gw * 0.09, dec = Math.exp(-dt * 0.35);
     for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
-      const x = i / gw * 6, y = j / gh * 6 * gh / gw;
-      h[j * gw + i] =
-        Math.sin(x * 0.9 + tt) * Math.cos(y * 1.1 - tt * 0.7) * 0.5 +
-        Math.sin(x * 1.7 - y * 1.3 + tt * 1.3) * 0.25 +
-        Math.cos(x * 0.4 + y * 0.6 - tt * 0.5) * 0.45;
+      const k = j * gw + i;
+      let v = mao[k] * dec;
+      if (m && m.on) { const q = ((i - mx) ** 2 + (j - my) ** 2) / (R * R); if (q < 4) v += Math.exp(-q) * dt * 0.5; }
+      mao[k] = Math.min(0.3, v);
+      const x = i / gw * 5, y = j / gw * 5;
+      h[k] = 0.47
+        + 0.17 * Math.sin(x * 0.8 + tt) * Math.cos(y * 1.0 - tt * 0.7)
+        + 0.09 * Math.sin(x * 1.6 - y * 1.2 + tt * 1.2)
+        + 0.14 * Math.cos(x * 0.45 + y * 0.7 - tt * 0.5)
+        + 0.035 * Math.sin(x * 3.1 + y * 2.7) + mao[k];
     }
-    const PAL = [[28, 44, 66], [38, 62, 84], [58, 86, 102], [120, 120, 104], [86, 108, 82], [68, 90, 70], [104, 88, 72], [88, 72, 62], [170, 168, 160]];
-    const banda = (v) => Math.max(0, Math.min(PAL.length - 1, Math.floor((v + 1.1) / 2.2 * PAL.length)));
+    const NIVEL = 0.4;
+    // rampa de cor por altura (água funda → rasa → areia → verdes → terra → pedra → neve)
+    const RAMPA = [[0.4, 226, 206, 146], [0.45, 150, 186, 96], [0.54, 84, 152, 74], [0.64, 58, 118, 62], [0.74, 138, 110, 70], [0.84, 152, 138, 124], [0.97, 240, 238, 232]];
+    const cor = (v) => {
+      if (v <= RAMPA[0][0]) return RAMPA[0];
+      for (let n = 1; n < RAMPA.length; n++) if (v <= RAMPA[n][0]) {
+        const a = RAMPA[n - 1], b = RAMPA[n], k = (v - a[0]) / (b[0] - a[0]);
+        return [v, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, a[3] + (b[3] - a[3]) * k];
+      }
+      return RAMPA[RAMPA.length - 1];
+    };
+    const PASSO = 0.03, ondas = t / 1000;
     for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
-      const k = j * gw + i, b = banda(h[k]);
-      const linha = (i < gw - 1 && banda(h[k + 1]) !== b) || (j < gh - 1 && banda(h[k + gw]) !== b);
-      const c = PAL[b], o = k * 4;
-      const sombra = linha ? 0.35 : 1;
-      d[o] = c[0] * sombra; d[o + 1] = c[1] * sombra; d[o + 2] = c[2] * sombra; d[o + 3] = 255;
+      const k = j * gw + i, v = h[k];
+      const vx = h[j * gw + Math.min(gw - 1, i + 1)] - h[j * gw + Math.max(0, i - 1)];
+      const vy = h[Math.min(gh - 1, j + 1) * gw + i] - h[Math.max(0, j - 1) * gw + i];
+      // sombreamento: luz vindo do canto de cima à esquerda
+      const luz = Math.max(0.35, Math.min(1.35, 1 - (vx + vy) * 9));
+      let r, g, b;
+      if (v < NIVEL) {
+        const fundo = Math.min(1, (NIVEL - v) / 0.25);
+        const brilho = 0.09 * Math.sin(i * 0.11 + Math.sin(j * 0.07 + ondas * 0.8) * 2.4 + ondas * 1.3) + 0.05 * Math.sin(j * 0.09 - Math.sin(i * 0.05 - ondas * 0.6) * 2 - ondas);
+        r = 40 - 30 * fundo; g = 140 - 95 * fundo; b = 205 - 85 * fundo;
+        const e = 1 + brilho + (NIVEL - v < 0.012 ? 0.5 : 0);   // espuma na beira
+        r *= e; g *= e; b *= e;
+      } else {
+        const c = cor(v); r = c[1] * luz; g = c[2] * luz; b = c[3] * luz;
+      }
+      // curvas de nível suaves (antisserrilhadas pela inclinação local), mais forte a cada 4
+      if (v >= NIVEL) {
+        const q = v / PASSO, fr = q - Math.floor(q), dist = Math.min(fr, 1 - fr);
+        const incl = Math.max(1e-4, Math.hypot(vx, vy) / 2 / PASSO);
+        const forte = Math.round(q) % 4 === 0;
+        const lin = Math.max(0, 1 - dist / (incl * (forte ? 1.6 : 0.9)));
+        const k2 = 1 - lin * (forte ? 0.6 : 0.42); r *= k2; g *= k2; b *= k2;
+      }
+      const o = k * 4; d[o] = r; d[o + 1] = g; d[o + 2] = b; d[o + 3] = 255;
     }
     s.octx.putImageData(s.img, 0, 0);
-    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
     ctx.drawImage(s.off, 0, 0, W, H);
-    // brilho de "projetor"
-    const g = ctx.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, W * 0.7);
-    g.addColorStop(0, "rgba(255,255,255,.05)"); g.addColorStop(1, "rgba(0,0,0,.45)");
+    // luz do projetor e moldura da caixa
+    const g = ctx.createRadialGradient(W / 2, H * 0.45, 10, W / 2, H / 2, W * 0.75);
+    g.addColorStop(0, "rgba(255,250,235,.06)"); g.addColorStop(1, "rgba(0,0,0,.5)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    ctx.font = mono(11); ctx.fillStyle = "rgba(255,255,255,.75)";
-    ctx.fillText("relevo lido pelo sensor · água abaixo da linha azul", 16, H - 18);
+    if (m && m.on) {   // a "mão"
+      ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 1.2; ctx.setLineDash([3, 4]);
+      ctx.beginPath(); ctx.arc(m.x, m.y, (R / gw) * W, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.font = mono(11); ctx.fillStyle = "rgba(255,255,255,.8)";
+    ctx.fillText(m && m.on ? "sua mão levanta a areia" : "passe o mouse para mexer na areia", 16, H - 18);
   }
 
   /* 7 ─ TheHacker: terminal que roda um fluxo de teste */

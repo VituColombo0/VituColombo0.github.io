@@ -158,7 +158,12 @@
     const ctx = cv.getContext("2d");
     const estado = { m: { x: 0, y: 0, on: false, cliques: 0 }, cor: cv.dataset.cor, tema: cv.dataset.tema, veiculo: cv.dataset.veiculo };
     const alvo = cv.closest("a, article, .destaque") || cv;
-    alvo.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); estado.m.x = e.clientX - r.left; estado.m.y = e.clientY - r.top; estado.m.on = true; });
+    alvo.addEventListener("pointermove", (e) => {
+      const r = cv.getBoundingClientRect(); estado.m.x = e.clientX - r.left; estado.m.y = e.clientY - r.top;
+      // com "reduzir movimento" a animação só anda enquanto a pessoa mexe nela
+      if (semMovimento && !estado.m.on && visivel) { estado.m.on = true; requestAnimationFrame(laco); }
+      estado.m.on = true;
+    });
     alvo.addEventListener("pointerleave", () => { estado.m.on = false; });
     let W = 0, H = 0, visivel = false;
     const t0 = performance.now();
@@ -168,8 +173,12 @@
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    const desenhar = (agora) => { ctx.clearRect(0, 0, W, H); fn(ctx, W, H, semMovimento ? 4200 : agora - t0, estado); };
-    const laco = (agora) => { if (!visivel) return; desenhar(agora); if (!semMovimento) requestAnimationFrame(laco); };
+    let tParado = 4200, ultimoQ = 0;   // com "reduzir movimento": relógio só anda durante a interação
+    const desenhar = (agora) => {
+      if (semMovimento) { if (estado.m.on && ultimoQ) tParado += Math.min(50, agora - ultimoQ); ultimoQ = agora; }
+      ctx.clearRect(0, 0, W, H); fn(ctx, W, H, semMovimento ? tParado : agora - t0, estado);
+    };
+    const laco = (agora) => { if (!visivel) return; desenhar(agora); if (!semMovimento || estado.m.on) requestAnimationFrame(laco); else ultimoQ = 0; };
     new ResizeObserver(() => { medir(); if (semMovimento) desenhar(0); }).observe(cv);
     new IntersectionObserver(([e]) => {
       const antes = visivel; visivel = e.isIntersecting;

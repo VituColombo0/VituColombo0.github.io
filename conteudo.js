@@ -44,13 +44,13 @@ window.CONTEUDO = {
   // Os melhores projetos públicos: aparecem grandes, com animação.
   destaques: [
     {
-      titulo: "Willbert",
-      sub: "Assistente de visão do laboratório",
+      titulo: "Argus",
+      sub: "Sistema autônomo de percepção do laboratório",
       area: ["ia", "seg"],
       visual: "willbert",
       texto:
-        "Reconhece os membros do LAOB, aprende rostos novos sozinho e tira foto quando alguém levanta as duas mãos. Tudo roda no próprio computador: nenhuma imagem vai para a nuvem.",
-      stack: ["Python", "OpenCV", "U²-Net", "Câmeras IP"],
+        "Plataforma de visão computacional que opera o LAOB sem intervenção humana. Integra várias câmeras IP (RTSP/ONVIF) num pipeline contínuo de detecção, reconhecimento facial com aprendizado incremental e interpretação de gestos, que aciona capturas, segmentação com U²-Net e a caixa de areia. Roda inteiramente na borda, como serviços isolados, sem enviar nenhuma imagem para a nuvem.",
+      stack: ["Python", "OpenCV", "U²-Net", "go2rtc", "RTSP/ONVIF", "systemd"],
       link: "https://github.com/VituColombo0/Willbert-LAOB",
     },
     {
@@ -87,7 +87,7 @@ window.CONTEUDO = {
 
   // Todos os repositórios públicos que valem a pena abrir.
   repositorios: [
-    { nome: "Willbert-LAOB", titulo: "Willbert", area: "ia", lang: "Python", desc: "Visão, voz e IA do laboratório rodando localmente." },
+    { nome: "Willbert-LAOB", titulo: "Argus", area: "ia", lang: "Python", desc: "Percepção autônoma do laboratório: câmeras, rostos e gestos na borda." },
     { nome: "Projetor-LAOB", titulo: "Caixa de areia", area: "ia", lang: "Python", desc: "Caixa de areia com realidade aumentada e modo foto." },
     { nome: "deepfake-detective-presentation", titulo: "Detetive de deepfakes", area: "seg", lang: "JavaScript", desc: "Apresentação interativa sobre detecção de deepfakes." },
     { nome: "TheHacker", titulo: "TheHacker", area: "seg", lang: "Python", desc: "Orquestrador de testes de segurança para web, mobile e local." },
@@ -119,12 +119,11 @@ window.CONTEUDO = {
       },
       {
         quando: "2024 — 2026",
-        cargo: "Técnico e Pesquisador em IA",
+        cargo: "Técnico e Pesquisador em Segurança",
         onde: "LAOB · Projeto FAPESP",
         itens: [
-          "Pipelines de análise automática de TC e RM",
-          "Segmentação de lesões hepáticas e análise 3D (LI-RADS)",
-          "Bases de exames e infraestrutura de GPU do projeto",
+          "Projeto de pesquisa em blockchain financiado pela FAPESP",
+          "Responsável pela segurança do sistema: modelagem de ameaças, testes e boas práticas",
         ],
       },
       {
@@ -140,13 +139,19 @@ window.CONTEUDO = {
     ],
     academica: [
       {
-        quando: "2024 — 2028",
+        quando: "2024 — 2029",
         cargo: "Bacharelado em Engenharia da Informação",
         onde: "UFABC",
-        itens: ["Entrada pelo Bacharelado em Ciência e Tecnologia (2024 — 2026)"],
+        itens: [],
       },
       {
-        quando: "2025",
+        quando: "2024 — 2027",
+        cargo: "Bacharelado em Ciência e Tecnologia",
+        onde: "UFABC",
+        itens: [],
+      },
+      {
+        quando: "2025 — 2026",
         cargo: "Iniciação científica · Detecção de deepfakes",
         onde: "UFABC",
         itens: [],
