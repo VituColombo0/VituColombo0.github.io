@@ -317,3 +317,36 @@ main { max-width: var(--larg); margin: 0 auto; padding: 0 1.5rem; }
 
 .repo-capa { height: 150px; }
 .repo-capa canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- vídeo de apresentação ---------- */
+.ver-video {
+  display: inline-flex; align-items: center; gap: .8rem; margin-top: 1.6rem; padding: .3rem 1rem .3rem .3rem;
+  background: none; border: 0; color: var(--texto); font: inherit; text-align: left; cursor: pointer; border-radius: 999px;
+}
+.ver-video strong { display: block; font-weight: 500; font-size: 15px; }
+.ver-video small { display: block; font: 400 12px var(--mono); color: var(--suave); }
+.ver-video-play {
+  position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--acento); color: var(--fundo); flex: none; transition: transform .25s;
+}
+.ver-video-play::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid var(--acento); opacity: .45; animation: pulsa-video 2.2s ease-out infinite; }
+.ver-video-play svg { width: 18px; height: 18px; fill: currentColor; margin-left: 2px; }
+.ver-video:hover .ver-video-play { transform: scale(1.08); }
+@keyframes pulsa-video { from { transform: scale(.92); opacity: .55; } to { transform: scale(1.35); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ver-video-play::after { animation: none; } }
+
+.janela-video {
+  width: min(1100px, 94vw); padding: 0; border: 1px solid var(--linha); border-radius: 16px;
+  background: #000; color: var(--texto); overflow: visible;
+}
+.janela-video::backdrop { background: rgba(6, 6, 8, .82); backdrop-filter: blur(6px); }
+.janela-video[open] { animation: abre-video .3s ease; }
+@keyframes abre-video { from { opacity: 0; transform: scale(.96); } }
+.janela-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #000; }
+.fechar-video {
+  position: absolute; top: -46px; right: 0; width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--linha); background: var(--fundo-2); color: var(--texto); font-size: 15px; cursor: pointer;
+}
+.fechar-video:hover { border-color: var(--suave); }
+/* o balão do aceno aparece mesmo com "reduzir movimento" (o aceno também) */
+@media (prefers-reduced-motion: reduce) { .balao.mostra { animation-duration: 2.4s !important; } }

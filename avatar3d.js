@@ -167,7 +167,7 @@ async function montar() {
   /* ---------- interação ---------- */
   const alvo = { x: 0, y: 0 }, atual = { x: 0, y: 0, vx: 0, vy: 0 };
   const inicio = performance.now();
-  let ultimoMov = -1e9, aceno = semMovimento ? -1e9 : inicio + 900, pulo = -1e9, proxPiscar = 1.8, inicioPiscar = -10;
+  let ultimoMov = -1e9, aceno = inicio + 900, pulo = -1e9, proxPiscar = 1.8, inicioPiscar = -10;
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), mouse3 = new THREE.Vector3(9, 9, 0);
   const plano = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
   let sobre = -1, dentro = false;
@@ -176,7 +176,7 @@ async function montar() {
     if (!balao) return;
     balao.classList.remove("mostra"); void balao.offsetWidth; balao.classList.add("mostra");
   }
-  if (!semMovimento) setTimeout(dizerOi, 1100);
+  setTimeout(dizerOi, 1100);
 
   function apontar(e) {
     const r = renderer.domElement.getBoundingClientRect();
@@ -216,11 +216,17 @@ async function montar() {
       return;
     }
     estouro(new THREE.Vector3(0, 1.35, 0));
-    if (agora - aceno < 2200) return;   // termina o aceno antes de começar outro
-    aceno = agora; pulo = agora;
-    icones.forEach((i) => { i.volta = agora; });
-    dizerOi();
+    acenar(true);
   });
+  // aceno: ao abrir, no clique e quando o mouse passa no botão do vídeo (site.js chama window.acenar)
+  function acenar(pula) {
+    const agora = performance.now();
+    if (agora - aceno < 2200) return;   // termina o aceno antes de começar outro
+    aceno = agora;
+    if (pula) { pulo = agora; icones.forEach((i) => { i.volta = agora; }); }
+    dizerOi();
+  }
+  window.acenar = () => acenar(false);
 
   let visivel = true, ultimo = performance.now();
   new IntersectionObserver(([e]) => {
@@ -249,16 +255,17 @@ async function montar() {
     const de = Math.min(1, (agora - inicio) / 700);
     const entra = mov ? 0.75 + 0.25 * suave(de) + Math.sin(de * Math.PI) * 0.06 : 1;
 
-    // aceno: ergue o braço da direita (da tela), abana e baixa
+    // aceno: ergue o braço da direita (da tela), abana e baixa; vale também com "reduzir movimento"
+    // (é curto e só acontece na chegada ou quando a pessoa interage)
     const da = (agora - aceno) / 1000;
     let ergue = 0, abana = 0;
-    if (mov && da > 0 && da < 2.2) {
+    if (da > 0 && da < 2.2) {
       ergue = da < 0.35 ? suave(da / 0.35) : da > 1.8 ? 1 - suave((da - 1.8) / 0.4) : 1;
       abana = Math.sin(Math.max(0, da - 0.35) * 14) * 0.28 * ergue;
     }
     // pulinho no clique
     const dp = (agora - pulo) / 1000;
-    const altura = mov && dp > 0 && dp < 0.45 ? Math.sin((dp / 0.45) * Math.PI) * 0.09 : 0;
+    const altura = dp > 0 && dp < 0.45 ? Math.sin((dp / 0.45) * Math.PI) * 0.09 : 0;
 
     corpo.scale.setScalar(entra);
     corpo.position.y = altura;
