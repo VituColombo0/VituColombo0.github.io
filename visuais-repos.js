@@ -464,10 +464,63 @@
     ctx.font = mono(Math.max(9, W / 60)); ctx.fillStyle = C.suave; ctx.fillText("humanos: só observam", W * 0.06, H * 0.92);
   }
 
+  /* Capa genérica de artigo (só até o artigo ganhar a capa própria): folha com título, duas colunas e uma figura que se desenha.
+     O mouse vira marca-texto na linha embaixo dele; parado, o marca-texto passa sozinho de linha em linha. */
+  function capaArtigo(ctx, W, H, t, s) {
+    const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#111a19"); g.addColorStop(1, "#0d0d10");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = rgba(C.menta, 0.07);
+    for (let x = 10; x < W; x += 18) for (let y = 10; y < H; y += 18) ctx.fillRect(x, y, 1.4, 1.4);
+    const px = s.m.on ? s.m.x / W - 0.5 : Math.sin(t / 2600) * 0.25, py = s.m.on ? s.m.y / H - 0.5 : Math.cos(t / 3100) * 0.2;
+    const fw = Math.min(W * 0.42, H * 0.92), fh = H * 1.1, sorte = (i) => { const v = Math.sin(i * 12.9898) * 43758.5453; return v - Math.floor(v); };
+    ctx.save();
+    ctx.translate(W * 0.5 + px * 16, H * 0.14 + fh / 2 + py * 8); ctx.rotate(-0.035 + px * 0.05); ctx.translate(-fw / 2, -fh / 2);
+    // folha de trás
+    ctx.save(); ctx.translate(fw * 0.07, -H * 0.02); ctx.rotate(0.05); roundRect(ctx, 0, 0, fw, fh, 6); ctx.fillStyle = "#1c2123"; ctx.fill(); ctx.restore();
+    // folha
+    ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
+    roundRect(ctx, 0, 0, fw, fh, 6); ctx.fillStyle = "#e9e7e2"; ctx.fill();
+    ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    const m = fw * 0.09, lh = Math.max(2.5, fw * 0.021);
+    ctx.font = mono(Math.max(7, fw / 30)); ctx.fillStyle = "#7d7d85"; ctx.fillText((s.veiculo || "artigo").toUpperCase(), m, m * 0.95);
+    ctx.fillStyle = "#151518"; [0.88, 0.58].forEach((k, i) => { roundRect(ctx, m, m * 1.45 + i * lh * 2.6, (fw - 2 * m) * k, lh * 1.7, 2); ctx.fill(); });
+    ctx.fillStyle = "#3f8f78"; roundRect(ctx, m, m * 1.45 + lh * 6, (fw - 2 * m) * 0.36, lh, 2); ctx.fill();
+    // duas colunas de texto, com espaço para a figura na segunda
+    const topo = m * 1.45 + lh * 8.8, gap = m * 0.6, colW = (fw - 2 * m - gap) / 2, linhas = [];
+    for (let c = 0; c < 2; c++) for (let i = 0; i < 26; i++) {
+      if (c === 1 && i >= 1 && i < 11) continue;
+      const k = i % 7 === 6 ? 0.45 : 0.8 + 0.2 * sorte(i * 3 + c * 41);
+      linhas.push({ x: m + c * (colW + gap), y: topo + i * lh * 1.9, w: colW * k });
+    }
+    // marca-texto: linha embaixo do mouse (mouse levado para o espaço da folha girada) ou varredura automática
+    let alvo = -1, prog = 1;
+    if (s.m.on) {
+      const dpr = ctx.canvas.width / W, q = ctx.getTransform().invertSelf().transformPoint(new DOMPoint(s.m.x * dpr, s.m.y * dpr));
+      let melhor = lh * 1.2;
+      linhas.forEach((l, i) => { const d = Math.abs(q.y - (l.y + lh / 2)); if (q.x > l.x - gap / 2 && q.x < l.x + colW + gap / 2 && d < melhor) { melhor = d; alvo = i; } });
+    } else { const passo = 900, n = Math.floor(t / passo); alvo = (n * 5) % linhas.length; prog = cl((t % passo) / (passo * 0.7)); }
+    linhas.forEach((l, i) => {
+      if (i === alvo) { ctx.fillStyle = rgba(C.menta, 0.75); roundRect(ctx, l.x - 2, l.y - lh * 0.45, l.w * prog + 4, lh * 1.9, 2); ctx.fill(); }
+      ctx.fillStyle = i === alvo ? "#1c3a32" : "#c4c1ba"; roundRect(ctx, l.x, l.y, l.w, lh, 1.5); ctx.fill();
+    });
+    // figura: curva que se desenha (pontos + ajuste) na segunda coluna
+    const gx = m + colW + gap, gy = topo + lh * 1.5, gw = colW, gh = lh * 1.9 * 9 - lh;
+    ctx.strokeStyle = "#9a978f"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+    const curva = (u) => 1 / (1 + Math.exp(-(u - 0.45) * 11)), ate = cl(((t % 7000) / 7000) * 1.6);
+    ctx.fillStyle = "#7a7770";
+    for (let k = 0; k < 12; k++) { const u = (k + 0.5) / 12; if (u > ate) break; const v = cl(curva(u) + (sorte(k + 7) - 0.5) * 0.16); ctx.beginPath(); ctx.arc(gx + u * gw, gy + gh - v * gh * 0.9, Math.max(1.2, lh * 0.45), 0, 7); ctx.fill(); }
+    ctx.strokeStyle = "#3f8f78"; ctx.lineWidth = Math.max(1.4, lh * 0.55); ctx.beginPath();
+    for (let u = 0; u <= ate + 1e-6; u += 0.02) { const X = gx + u * gw, Y = gy + gh - curva(u) * gh * 0.9; u ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }
+    ctx.stroke();
+    ctx.font = mono(Math.max(6, fw / 40)); ctx.fillStyle = "#7d7d85"; ctx.fillText("fig. 1", gx, gy + gh + lh * 1.8);
+    ctx.restore();
+    if (s.tema) { ctx.font = mono(Math.max(9, W / 60)); ctx.fillStyle = C.suave; ctx.fillText(s.tema, W * 0.05, H * 0.92); }
+  }
+
   Object.assign(window.VISUAIS || (window.VISUAIS = {}), {
     "Willbert-LAOB": willbert, "Projetor-LAOB": areia, "deepfake-detective-presentation": deepfakeRepo, TheHacker: thehacker,
     Luna: luna, "Porta-LAOB": porta, "Mini-Server-LAOB": miniserver, "centelha-pitch-deck": wifi, "Scanner-LAOB": scanner,
-    "antigravity-obsidian-brain": cerebro, "Tela-Boot": boot, Controle: controle, AgroCao: agrocao, Robo_extrator: robo,
-    "editor-de-video": editor, tv, "capa-oculos": capaOculos, "capa-moltbook": capaMoltbook,
+    "antigravity-obsidian-brain": cerebro, "Tela-Boot": boot, Pausa: controle, AgroCao: agrocao, Robo_extrator: robo,
+    "editor-de-video": editor, tv, "capa-oculos": capaOculos, "capa-moltbook": capaMoltbook, "capa-artigo": capaArtigo,
   });
 })();

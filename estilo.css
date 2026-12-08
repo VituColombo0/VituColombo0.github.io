@@ -315,3 +315,15 @@ main { max-width: var(--larg); margin: 0 auto; padding: 0 1.5rem; }
 
 .repo-capa { height: 150px; }
 .repo-capa canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* 07/12: artigos (mesmo cartão das entrevistas, sem player; acento menta no lugar do vermelho "ao vivo") */
+[hidden] { display: none !important; }
+.artigo .video-selo i { background: var(--acento); animation: none; }
+.artigo .entrevista-meta { color: var(--acento); }
+.artigo:hover { box-shadow: 0 24px 50px -28px rgba(159,216,196,.45); }
+@media (min-width: 761px) {
+  /* um artigo só: cartão deitado, ocupando a largura toda */
+  .artigos > .artigo:only-child { grid-column: 1 / -1; flex-direction: row; }
+  .artigos > .artigo:only-child .video { width: 56%; flex: none; border-bottom: 0; border-right: 1px solid var(--linha); }
+  .artigos > .artigo:only-child .entrevista-corpo { justify-content: center; padding: 2rem 2.4rem; }
+}

@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilo.css?v=26">
+  <link rel="stylesheet" href="estilo.css?v=27">
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
   </script>
@@ -34,6 +34,7 @@
     <nav>
       <a href="#sobre">Sobre</a>
       <a href="#midia">Mídia</a>
+      <a href="#artigos" hidden>Artigos</a>
       <a href="#projetos">Projetos</a>
       <a href="#carreira">Carreira</a>
       <a href="#contato" class="nav-cta">Contato</a>
@@ -81,6 +82,15 @@
         <h2>Entrevistas</h2>
       </header>
       <div id="lista-entrevistas" class="entrevistas"></div>
+    </section>
+
+    <!-- ARTIGOS: só aparece quando conteudo.js tem artigos -->
+    <section id="artigos" class="secao" hidden>
+      <header class="sec-cab">
+        <p class="kicker">Publicações</p>
+        <h2>Artigos</h2>
+      </header>
+      <div id="lista-artigos" class="entrevistas artigos"></div>
     </section>
 
     <!-- PROJETOS -->
@@ -136,13 +146,13 @@
     <span>© <span id="ano"></span> Victor Vieira Colombo</span>
   </footer>
 
-  <script src="conteudo.js?v=26"></script>
-  <script src="retrato-dados.js?v=26"></script>
-  <script src="retrato.js?v=26"></script>
-  <script src="visuais.js?v=26"></script>
-  <script src="visuais-repos.js?v=26"></script>
-  <script src="site.js?v=26"></script>
-  <script src="particulas.js?v=26"></script>
-  <script type="module" src="avatar3d.js?v=26"></script>
+  <script src="conteudo.js?v=27"></script>
+  <script src="retrato-dados.js?v=27"></script>
+  <script src="retrato.js?v=27"></script>
+  <script src="visuais.js?v=27"></script>
+  <script src="visuais-repos.js?v=27"></script>
+  <script src="site.js?v=27"></script>
+  <script src="particulas.js?v=27"></script>
+  <script type="module" src="avatar3d.js?v=27"></script>
 </body>
 </html>

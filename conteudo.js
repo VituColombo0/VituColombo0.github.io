@@ -27,19 +27,31 @@ window.CONTEUDO = {
     { rotulo: "Extensão", valor: "Capitão de Segurança e de IA" },
   ],
 
-  // Entrevistas no SBT Brasil (vídeos no YouTube; capa em midia/<id>.webp).
+  // Entrevistas (vídeos no YouTube). capa = chave de uma capa DESENHADA em visuais-repos.js (nunca frame do vídeo).
+  // cv = id do mesmo item em VituColombo0/curriculo (dados/eventos.yaml): liga os dois e evita cadastrar duas vezes.
+  // Sem vídeo (matéria escrita, podcast): tire "video" e "duracao" e use link: "https://..." + acao: "Ler a matéria" (ou "Ouvir o episódio").
+  // Mais nova primeiro.
   entrevistas: [
     {
-      video: "NNNfsS4aJac", capa: "capa-oculos", veiculo: "SBT Brasil", quando: "set. 2026", duracao: "2:40", tema: "Segurança eleitoral",
+      cv: "entrevista-sbt-seguranca-eleitoral", video: "NNNfsS4aJac", capa: "capa-oculos", veiculo: "SBT Brasil", quando: "set. 2026", duracao: "2:40", tema: "Segurança eleitoral",
       titulo: "Óculos inteligentes são proibidos na votação",
       texto: "Como especialista em segurança digital, explico por que óculos com câmera foram proibidos na cabine de votação e como eles ameaçam o sigilo do voto.",
     },
     {
-      video: "6ogdYKswxwU", capa: "capa-moltbook", veiculo: "SBT Brasil", quando: "fev. 2026", duracao: "3:12", tema: "Agentes de IA",
+      cv: "entrevista-sbt-moltbook", video: "6ogdYKswxwU", capa: "capa-moltbook", veiculo: "SBT Brasil", quando: "fev. 2026", duracao: "3:12", tema: "Agentes de IA",
       titulo: "Moltbook: a rede social feita para robôs",
       texto: "Reportagem gravada no LAOB sobre a Moltbook, a rede social em que só agentes de IA publicam e conversam entre si, e o que isso significa para a segurança.",
     },
   ],
+
+  // Artigos publicados (científicos, preprints, capítulos, artigos de opinião). A seção "Artigos" só aparece quando houver pelo menos um.
+  // capa = chave de uma capa desenhada em visuais-repos.js (cada artigo ganha a sua; "capa-artigo" é a genérica, só para emergência).
+  // cv = id em VituColombo0/curriculo (dados/publicacoes.yaml). Mais novo primeiro.
+  // Modelo:
+  // { cv: "id-no-curriculo", capa: "capa-artigo", tipo: "Preprint", veiculo: "arXiv", quando: "dez. 2026", tema: "Segurança de LLMs",
+  //   titulo: "Título do artigo", texto: "Uma ou duas frases, em primeira pessoa e tom técnico, sobre o que o artigo mostra.",
+  //   link: "https://..." },
+  artigos: [],
 
   // Os melhores projetos públicos: aparecem grandes, com animação.
   destaques: [
@@ -98,7 +110,7 @@ window.CONTEUDO = {
     { nome: "Scanner-LAOB", titulo: "Scanner 3D", area: "dados", lang: "Docs", desc: "Documentação do scanner corporal 3D do laboratório." },
     { nome: "antigravity-obsidian-brain", titulo: "Memória para agentes", area: "ia", lang: "Python", desc: "Memória de longo prazo para agente de IA no Obsidian." },
     { nome: "Tela-Boot", titulo: "Tela de boot", area: "outros", lang: "Python", desc: "Tela de escolha Ubuntu/Windows com Secure Boot." },
-    { nome: "Controle", titulo: "Controle", area: "outros", lang: "Kotlin", desc: "App Android de tempo de tela e pausa consciente." },
+    { nome: "Pausa", titulo: "Pausa", area: "outros", lang: "Kotlin", desc: "App Android que faz você respirar antes de abrir os apps que mais tomam seu tempo." },
     { nome: "AgroCao", titulo: "AgroCão", area: "dados", lang: "JavaScript", desc: "Gestão para pet shops: PDV, estoque, CRM e backup." },
     { nome: "Robo_extrator", titulo: "Robô extrator", area: "dados", lang: "Python", desc: "Robô de extração de dados." },
     { nome: "editor-de-video", titulo: "Editor de vídeo", area: "outros", lang: "HTML", desc: "Editor de vídeo que roda no navegador." },

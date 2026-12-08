@@ -22,7 +22,22 @@
 
   /* ---------- entrevistas: capa do vídeo; no clique vira o player do YouTube ali mesmo ---------- */
   if ($("#lista-entrevistas")) {
-    $("#lista-entrevistas").innerHTML = (C.entrevistas || []).map((e, i) => `
+    // sem "video" (matéria escrita, podcast, rádio): o cartão inteiro vira link para "link", com o texto de "acao"
+    const semVideo = (e, i) => `
+      <a class="entrevista surge" href="${esc(e.link || "#")}" target="_blank" rel="noopener" style="--sd:${i * 0.08}s">
+        <div class="video">
+          <canvas class="video-capa" data-visual="${esc(e.capa || "tv")}" data-tema="${esc(e.tema || "")}" data-veiculo="${esc(e.veiculo || "")}"></canvas>
+          <span class="video-veu"></span>
+          <span class="video-selo"><i></i>${esc(e.veiculo || "")}</span>
+        </div>
+        <div class="entrevista-corpo">
+          <span class="entrevista-meta">${[e.quando, e.tema].filter(Boolean).map(esc).join(" · ")}</span>
+          <h3>${esc(e.titulo || "")}</h3>
+          <p>${esc(e.texto || "")}</p>
+          <span class="entrevista-ver">${esc(e.acao || "Ler a matéria")} ↗</span>
+        </div>
+      </a>`;
+    $("#lista-entrevistas").innerHTML = (C.entrevistas || []).map((e, i) => !e.video ? semVideo(e, i) : `
       <article class="entrevista surge" style="--sd:${i * 0.08}s">
         <button type="button" class="video" data-id="${esc(e.video)}" aria-label="Assistir: ${esc(e.titulo)}">
           <canvas class="video-capa" data-visual="${esc(e.capa)}"></canvas>
@@ -44,6 +59,27 @@
       f.title = b.getAttribute("aria-label"); f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
       f.className = "video-player"; b.parentNode.insertBefore(f, b); b.remove();
     }));
+  }
+
+  /* ---------- artigos: mesmo cartão das entrevistas; seção e link do menu só aparecem quando há algum ---------- */
+  const artigos = C.artigos || [];
+  if ($("#lista-artigos") && artigos.length) {
+    $("#artigos").hidden = false;
+    $$('.topo nav a[href="#artigos"]').forEach((a) => { a.hidden = false; });
+    $("#lista-artigos").innerHTML = artigos.map((a, i) => `
+      <a class="entrevista artigo surge" href="${esc(a.link || "#")}" target="_blank" rel="noopener" style="--sd:${i * 0.08}s">
+        <div class="video">
+          <canvas class="video-capa" data-visual="${esc(a.capa || "capa-artigo")}" data-tema="${esc(a.tema || "")}" data-veiculo="${esc(a.veiculo || "")}"></canvas>
+          <span class="video-veu"></span>
+          <span class="video-selo"><i></i>${esc(a.tipo || "Artigo")}</span>
+        </div>
+        <div class="entrevista-corpo">
+          <span class="entrevista-meta">${[a.veiculo, a.quando, a.tema].filter(Boolean).map(esc).join(" · ")}</span>
+          <h3>${esc(a.titulo || "")}</h3>
+          <p>${esc(a.texto || "")}</p>
+          <span class="entrevista-ver">Ler o artigo ↗</span>
+        </div>
+      </a>`).join("");
   }
 
   /* ---------- destaques ---------- */
