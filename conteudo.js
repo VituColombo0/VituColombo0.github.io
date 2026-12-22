@@ -103,6 +103,7 @@ window.CONTEUDO = {
     { nome: "Projetor-LAOB", titulo: "Caixa de areia", area: "ia", lang: "Python", desc: "Caixa de areia com realidade aumentada e modo foto." },
     { nome: "deepfake-detective-presentation", titulo: "Detetive de deepfakes", area: "seg", lang: "JavaScript", desc: "Apresentação interativa sobre detecção de deepfakes." },
     { nome: "TheHacker", titulo: "TheHacker", area: "seg", lang: "Python", desc: "Orquestrador de testes de segurança para web, mobile e local." },
+    { nome: "Sem-Rastro", titulo: "Sem-Rastro", area: "seg", lang: "Python", desc: "Remove metadados, C2PA e marcas d'água invisíveis de imagens geradas por IA." },
     { nome: "Luna", titulo: "Luna", area: "ia", lang: "Python", desc: "Assistente pessoal de IA que roda no seu computador." },
     { nome: "Porta-LAOB", titulo: "Porta do LAOB", area: "seg", lang: "Python", desc: "Controle de acesso da porta do laboratório com RFID." },
     { nome: "Mini-Server-LAOB", titulo: "Mini servidor", area: "dados", lang: "Python", desc: "TV Box como servidor: AdGuard, NAS, Docker e VPN." },

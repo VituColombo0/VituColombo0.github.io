@@ -517,10 +517,70 @@
     if (s.tema) { ctx.font = mono(Math.max(9, W / 60)); ctx.fillStyle = C.suave; ctx.fillText(s.tema, W * 0.05, H * 0.92); }
   }
 
+  /* Sem-Rastro: uma imagem com rótulos de origem (C2PA, EXIF, software) e marca d'água invisível (grade de bits).
+     Uma régua de antes/depois passa pela imagem: à esquerda dela, rótulos riscados e marca apagada. O mouse arrasta a régua. */
+  function semRastro(ctx, W, H, t, s) {
+    ctx.fillStyle = C.fundo; ctx.fillRect(0, 0, W, H);
+    const ih = H * 0.74, iw = Math.min(ih * 1.5, W * 0.46), ix = W * 0.05 + (s.m.on ? (s.m.y / H - 0.5) * 4 : 0), iy = (H - ih) / 2;
+    const corte = s.m.on ? cl(s.m.x, ix, ix + iw) : ix + iw * (0.5 + 0.34 * Math.sin(t / 1900));
+    // paisagem (a mesma dos dois lados)
+    ctx.save(); roundRect(ctx, ix, iy, iw, ih, 6); ctx.clip();
+    const ceu = ctx.createLinearGradient(0, iy, 0, iy + ih); ceu.addColorStop(0, "#2b2f45"); ceu.addColorStop(0.6, "#6d5a63"); ceu.addColorStop(1, "#c99a7c");
+    ctx.fillStyle = ceu; ctx.fillRect(ix, iy, iw, ih);
+    ctx.fillStyle = "#f2d6a8"; ctx.beginPath(); ctx.arc(ix + iw * 0.7, iy + ih * 0.5, ih * 0.12, 0, 7); ctx.fill();
+    [["#3a3346", 0.55, 0.18], ["#262433", 0.68, 0.12], ["#17161f", 0.82, 0.08]].forEach(([cor, base, amp], k) => {
+      ctx.fillStyle = cor; ctx.beginPath(); ctx.moveTo(ix, iy + ih);
+      for (let u = 0; u <= 1.001; u += 0.05) ctx.lineTo(ix + u * iw, iy + ih * (base - amp * Math.abs(Math.sin(u * (3 + k) + k * 1.7))));
+      ctx.lineTo(ix + iw, iy + ih); ctx.fill();
+    });
+    // marca d'água invisível: só do lado ainda não limpo, como grade de bits que cintila
+    ctx.save(); ctx.beginPath(); ctx.rect(corte, iy, ix + iw - corte, ih); ctx.clip();
+    const passo = Math.max(6, iw / 26);
+    for (let gx = 0; gx * passo < iw; gx++) for (let gy = 0; gy * passo < ih; gy++) {
+      const v = Math.sin(gx * 12.9898 + gy * 78.233) * 43758.5453;
+      if (v - Math.floor(v) < 0.5) continue;
+      ctx.fillStyle = rgba(C.seg, 0.12 + 0.1 * Math.sin(t / 420 + gx * 0.7 + gy * 0.4));
+      ctx.fillRect(ix + gx * passo + passo * 0.32, iy + gy * passo + passo * 0.32, passo * 0.36, passo * 0.36);
+    }
+    ctx.restore();
+    ctx.font = mono(Math.max(7, Math.min(10, W / 44)), 600);
+    ctx.fillStyle = "rgba(10,10,12,.55)"; roundRect(ctx, ix + 5, iy + ih - 17, 38, 13, 3); ctx.fill(); roundRect(ctx, ix + iw - 55, iy + ih - 17, 50, 13, 3); ctx.fill();
+    ctx.fillStyle = C.menta; ctx.fillText("limpo", ix + 9, iy + ih - 7.5);
+    ctx.fillStyle = C.texto; ctx.textAlign = "right"; ctx.fillText("original", ix + iw - 9, iy + ih - 7.5); ctx.textAlign = "left";
+    ctx.restore();
+    ctx.strokeStyle = C.linha; ctx.lineWidth = 1; roundRect(ctx, ix, iy, iw, ih, 6); ctx.stroke();
+    // régua de antes/depois
+    ctx.strokeStyle = C.texto; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(corte, iy - 5); ctx.lineTo(corte, iy + ih + 5); ctx.stroke();
+    ctx.fillStyle = C.texto; ctx.beginPath(); ctx.arc(corte, iy + ih / 2, 8, 0, 7); ctx.fill();
+    ctx.strokeStyle = C.fundo; ctx.lineWidth = 1.5; ctx.beginPath();
+    ctx.moveTo(corte - 2, iy + ih / 2 - 3); ctx.lineTo(corte - 5, iy + ih / 2); ctx.lineTo(corte - 2, iy + ih / 2 + 3);
+    ctx.moveTo(corte + 2, iy + ih / 2 - 3); ctx.lineTo(corte + 5, iy + ih / 2); ctx.lineTo(corte + 2, iy + ih / 2 + 3); ctx.stroke();
+    // rótulos de origem, presos a um ponto da imagem: riscados e apagados quando a régua passa
+    const rot = [["C2PA: gerado por IA", 0.14, 0.22], ["EXIF: GPS", 0.42, 0.34], ["Software: gerador", 0.26, 0.64], ["marca d'água", 0.62, 0.8]];
+    const x0 = ix + iw + W * 0.07, th = Math.max(14, Math.min(20, H * 0.12)), dy = (ih + th * 0.6) / 5;
+    ctx.font = mono(Math.max(7, Math.min(10, W / 46)), 600);
+    rot.forEach(([txt, u, v], k) => {
+      const ax = ix + u * iw, ay = iy + v * ih, limpo = ax < corte, tw = ctx.measureText(txt).width + 12, by = iy - th * 0.3 + k * dy;
+      ctx.globalAlpha = limpo ? 0.3 : 1;
+      ctx.strokeStyle = rgba(limpo ? C.suave : C.seg, 0.55); ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(x0, by + th / 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = limpo ? C.suave : C.seg; ctx.beginPath(); ctx.arc(ax, ay, 2.6, 0, 7); ctx.fill();
+      roundRect(ctx, x0, by, tw, th, 4); ctx.fillStyle = limpo ? "#1a1a1f" : rgba(C.seg, 0.14); ctx.fill();
+      ctx.strokeStyle = limpo ? C.linha : rgba(C.seg, 0.5); ctx.stroke();
+      ctx.fillStyle = limpo ? C.suave : C.texto; ctx.fillText(txt, x0 + 6, by + th * 0.68);
+      if (limpo) { ctx.strokeStyle = C.suave; ctx.beginPath(); ctx.moveTo(x0 + 4, by + th / 2); ctx.lineTo(x0 + tw - 4, by + th / 2); ctx.stroke(); }
+      ctx.globalAlpha = 1;
+    });
+    const resto = rot.filter(([, u]) => ix + u * iw >= corte).length;
+    ctx.font = mono(Math.max(7, Math.min(10, W / 46))); ctx.fillStyle = resto ? C.suave : C.menta;
+    ctx.fillText(resto ? `${resto} rastro${resto > 1 ? "s" : ""} na imagem` : "nenhum rastro", x0, iy - th * 0.3 + 4 * dy + th * 0.68);
+  }
+
   Object.assign(window.VISUAIS || (window.VISUAIS = {}), {
     "Willbert-LAOB": willbert, "Projetor-LAOB": areia, "deepfake-detective-presentation": deepfakeRepo, TheHacker: thehacker,
     Luna: luna, "Porta-LAOB": porta, "Mini-Server-LAOB": miniserver, "centelha-pitch-deck": wifi, "Scanner-LAOB": scanner,
     "antigravity-obsidian-brain": cerebro, "Tela-Boot": boot, Pausa: controle, AgroCao: agrocao, Robo_extrator: robo,
     "editor-de-video": editor, tv, "capa-oculos": capaOculos, "capa-moltbook": capaMoltbook, "capa-artigo": capaArtigo,
+    "Sem-Rastro": semRastro,
   });
 })();
